@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sellers Success – arbejdsprøve af Omar Slaiman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --green:#22503F; --green-2:#2D6452; --mint:#8EEDA6; --mint-ink:#103A2B; --yellow:#F3EA1F;
+  --bg:#F2F5F3; --surface:#FFFFFF; --surface-2:#E9EFEC; --ink:#17261F; --muted:#4E5F57; --line:#D3DDD8;
+  --act:#B3261E; --act-bg:#FBE7E5; --watch:#8A5A00; --watch-bg:#FFF2CC; --ok:#1E6B45; --ok-bg:#DDF5E6;
+  --shadow:0 1px 2px rgba(23,38,31,.08);
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1D18; --surface:#16291F; --surface-2:#1D3329; --ink:#E7F0EB; --muted:#A7BAB1; --line:#2E4A3E;
+    --act:#FF9B92; --act-bg:#3B1714; --watch:#F5C860; --watch-bg:#33280C; --ok:#86E0A8; --ok-bg:#12321F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1D18; --surface:#16291F; --surface-2:#1D3329; --ink:#E7F0EB; --muted:#A7BAB1; --line:#2E4A3E;
+  --act:#FF9B92; --act-bg:#3B1714; --watch:#F5C860; --watch-bg:#33280C; --ok:#86E0A8; --ok-bg:#12321F;
+  color-scheme: dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--green)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.top{background:var(--green);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.badge{background:var(--yellow);color:#17261F;font-weight:800;padding:6px 14px;border-radius:999px;transform:rotate(-4deg);font-size:15px;letter-spacing:-.01em}
+.brand small{display:block;color:#CFE3DA;font-size:12.5px;font-weight:500}
+.brand strong{font-size:16px;font-weight:700}
+nav.tabs{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:999px}
+nav.tabs a{color:#fff;text-decoration:none;padding:9px 18px;border-radius:999px;font-weight:600;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+nav.tabs a[aria-current="page"]{background:var(--mint);color:var(--mint-ink)}
+
+.intro{background:var(--green);color:#fff;padding:26px 0 34px}
+.intro h1{margin:0 0 8px;font-size:clamp(26px,3.6vw,38px);line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:22ch}
+.intro p{margin:0;max-width:66ch;color:#D7E8E0}
+.note{display:inline-block;margin-top:14px;background:rgba(243,234,31,.14);border:1px solid rgba(243,234,31,.45);color:#F7F2A0;padding:6px 12px;border-radius:10px;font-size:13px}
+
+main{padding:28px 0 60px}
+.view[hidden]{display:none}
+
+/* morning list */
+.morning{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:22px;box-shadow:var(--shadow)}
+.morning h2{margin:0 0 4px;font-size:19px}
+.morning p.sub{margin:0 0 12px;color:var(--muted);font-size:14px}
+.morning ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.morning li button{width:100%;text-align:left;background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:10px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:44px}
+.morning li button:hover{border-color:var(--green-2)}
+.rank{font-weight:800;color:var(--green-2);min-width:1.4em}
+:root[data-theme="dark"] .rank{color:var(--mint)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rank{color:var(--mint)}}
+
+/* layout */
+.grid{display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.customers{display:grid;gap:8px}
+.customers h2{font-size:15px;margin:0 0 4px;color:var(--muted);font-weight:600}
+.cust{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:44px}
+.cust[aria-pressed="true"]{border:2px solid var(--green-2);padding:11px 13px}
+:root[data-theme="dark"] .cust[aria-pressed="true"]{border-color:var(--mint)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cust[aria-pressed="true"]{border-color:var(--mint)}}
+.cust b{font-size:15px}
+.cust span{font-size:13px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;width:max-content;margin-top:4px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-act{background:var(--act-bg);color:var(--act)}
+.s-watch{background:var(--watch-bg);color:var(--watch)}
+.s-ok{background:var(--ok-bg);color:var(--ok)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.panel-head h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.panel-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:1050px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.kpi .name{font-size:13px;color:var(--muted);font-weight:600}
+.kpi .val{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.kpi .goal{font-size:12.5px;color:var(--muted)}
+.kpi svg{width:100%;height:30px;display:block}
+
+.chart{margin:20px 0 6px}
+.chart h3,.actions h3{font-size:16px;margin:0 0 8px}
+.chart .box{overflow-x:auto}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+
+.actions{margin-top:18px}
+.flag{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.flag-top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--surface-2);flex-wrap:wrap}
+.flag-top b{font-size:15px}
+.flag-body{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}
+@media (max-width:700px){.flag-body{grid-template-columns:1fr}}
+.flag-body h4{margin:0 0 6px;font-size:14px}
+.flag-body ul{margin:0;padding-left:18px}
+.flag-body li{margin-bottom:4px}
+.msg{grid-column:1/-1}
+.msg textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);resize:vertical;line-height:1.5}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{background:var(--mint);color:var(--mint-ink);border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.copied{font-size:13px;color:var(--ok);font-weight:600}
+.calm{padding:16px;border-radius:14px;background:var(--ok-bg);color:var(--ink)}
+.rules{margin-top:22px;font-size:13.5px;color:var(--muted)}
+.rules summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:32px}
+.rules table{border-collapse:collapse;margin-top:8px;width:100%;min-width:560px}
+.rules th,.rules td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.tbl{overflow-x:auto}
+
+/* generator */
+.gen{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start}
+@media (max-width:900px){.gen{grid-template-columns:1fr}}
+.form{position:sticky;top:calc(84px + env(safe-area-inset-top,0px))}
+@media (max-width:900px){.form{position:static}}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{font-weight:700;margin-bottom:8px;font-size:15px}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;cursor:pointer;background:var(--bg);min-height:44px}
+.choice:has(input:checked){border:2px solid var(--green-2);padding:9px 11px}
+.choice input{margin-top:4px;accent-color:var(--green-2)}
+.choice small{display:block;color:var(--muted);font-size:12.5px}
+.slider label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.slider input{width:100%;accent-color:var(--green-2);min-height:32px}
+.out h2{margin:0 0 4px;font-size:24px;letter-spacing:-.01em}
+.out > p{margin:0 0 18px;color:var(--muted)}
+.ramp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+@media (max-width:560px){.ramp{grid-template-columns:1fr}}
+.ramp div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.ramp b{display:block;font-size:24px;font-weight:800}
+.ramp span{font-size:13px;color:var(--muted)}
+.phases{display:grid;gap:0;margin-bottom:22px;position:relative}
+.phase{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+@media (max-width:560px){.phase{grid-template-columns:1fr;gap:4px}}
+.phase .when{font-weight:800;color:var(--green-2)}
+:root[data-theme="dark"] .phase .when{color:var(--mint)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .phase .when{color:var(--mint)}}
+.phase h3{margin:0 0 4px;font-size:16px}
+.phase ul{margin:0;padding-left:18px}
+.phase li{margin-bottom:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card2{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.card2 h3{margin:0 0 8px;font-size:16px}
+.agenda{margin:0;padding-left:0;list-style:none}
+.agenda li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.agenda li span{font-weight:700;color:var(--muted)}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--green-2)}
+.progress{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.progress i{display:block;height:100%;background:var(--green-2);width:0;transition:width .25s}
+@media (prefers-reduced-motion: reduce){.progress i{transition:none}}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:13.5px}
+footer p{margin:0 0 6px;max-width:80ch}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="badge" aria-hidden="true">Sellers Success</span>
+      <div><strong>Omar Slaiman</strong><small>Arbejdsprøve til AutoProff, Vejle</small></div>
+    </div>
+    <nav class="tabs" aria-label="Faner">
+      <a href="#portefoelje" id="tab-portefoelje">Porteføljen</a>
+      <a href="#ny-kunde" id="tab-ny-kunde">Ny kunde</a>
+    </nav>
+  </div>
+</header>
+
+<section class="intro" aria-labelledby="intro-h">
+  <div class="wrap">
+    <h1 id="intro-h">Sådan ville jeg holde styr på jeres strategiske sælgere</h1>
+    <p id="intro-text"></p>
+    <span class="note">Kunder og tal er opdigtede. Grænserne er mine eksempler og skal rettes til jeres SLA’er.</span>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <!-- PORTEFØLJEN -->
+    <section class="view" id="view-portefoelje" aria-label="Porteføljen">
+      <div class="morning">
+        <h2>Mandag morgen, uge 48</h2>
+        <p class="sub">Det, der skal tages fat på i dag, sorteret efter hvor meget det koster kunden, hvis det venter.</p>
+        <ol id="morning"></ol>
+      </div>
+
+      <div class="grid">
+        <div class="customers" id="customers" role="group" aria-label="Vælg kunde">
+          <h2>Kunder i porteføljen</h2>
+        </div>
+        <div class="panel" id="detail" aria-live="polite"></div>
+      </div>
+
+      <details class="rules">
+        <summary>Grænserne bag farverne</summary>
+        <div class="tbl">
+        <table>
+          <thead><tr><th>Tal</th><th>Hvad det måler</th><th>Grøn</th><th>Hold øje</th><th>Handling</th></tr></thead>
+          <tbody id="rules"></tbody>
+        </table>
+        </div>
+        <p>Én dårlig uge giver “hold øje”. Under grænsen to uger i træk giver “handling”. Det skal skille et udsving fra en tendens, så kunden ikke bliver ringet op for ingenting.</p>
+      </details>
+    </section>
+
+    <!-- NY KUNDE -->
+    <section class="view" id="view-ny-kunde" aria-label="Ny kunde" hidden>
+      <div class="gen">
+        <form class="panel form" id="genform" onsubmit="return false">
+          <fieldset>
+            <legend>Hvem er kunden?</legend>
+            <label class="choice"><input type="radio" name="type" value="leasing" checked><span>Leasing eller flåde<small>Nyere brugte biler, der kommer retur</small></span></label>
+            <label class="choice"><input type="radio" name="type" value="forhandler"><span>Forhandler eller forhandlergruppe<small>Indbytningsbiler</small></span></label>
+            <label class="choice"><input type="radio" name="type" value="forsikring"><span>Forsikringsselskab<small>Skadede køretøjer</small></span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Hvordan prissættes bilerne?</legend>
+            <label class="choice"><input type="radio" name="pris" value="reserve" checked><span>Kunden sætter reservepris</span></label>
+            <label class="choice"><input type="radio" name="pris" value="garanti"><span>Garantipris fra AutoProff</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Hvem står for inspektionen?</legend>
+            <label class="choice"><input type="radio" name="insp" value="selv" checked><span>Kunden selv, med app og billeder</span></label>
+            <label class="choice"><input type="radio" name="insp" value="ap"><span>AutoProff eller en partner</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Hvor mange afdelinger skal i gang?</legend>
+            <label class="choice"><input type="radio" name="afd" value="1" checked><span>Én</span></label>
+            <label class="choice"><input type="radio" name="afd" value="flere"><span>Flere</span></label>
+          </fieldset>
+          <div class="slider">
+            <label for="vol"><span>Forventet volumen</span><output id="volout" for="vol">80 biler pr. måned</output></label>
+            <input type="range" id="vol" min="10" max="400" step="10" value="80">
+          </div>
+        </form>
+
+        <div class="panel out" id="plan" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Lavet af Omar Slaiman som arbejdsprøve til stillingen som Sellers Success Specialist. Det er et bud set udefra, bygget på det, AutoProff selv beskriver om remarketing, garantipris, auktioner og services efter salget, og ikke en gengivelse af jeres interne proces.</p>
+    <p>+45 50 62 09 49 · omar.slaiman7@gmail.com</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+const WEEKS=["Uge 43","Uge 44","Uge 45","Uge 46","Uge 47","Uge 48"];
+
+// KPI definitions: higher=true means higher is better. watch = grænse for "hold øje".
+const KPI={
+  vol:{name:"Volumen mod plan",unit:"%",what:"Biler lagt op i forhold til den aftalte plan",ok:"85 % eller mere",watchTxt:"70–84 %",actTxt:"Under 85 % to uger i træk eller under 70 %",
+       status:(v,prev)=>v>=85?"ok":(v<70||prev<85)?"act":"watch"},
+  rate:{name:"Solgt i første auktion",unit:"%",what:"Andel af bilerne, der sælges første gang",ok:"65 % eller mere",watchTxt:"55–64 %",actTxt:"Under 65 % to uger i træk eller under 55 %",
+       status:(v,prev)=>v>=65?"ok":(v<55||prev<65)?"act":"watch"},
+  days:{name:"Dage til salg",unit:" dage",what:"Fra bilen er lagt op til et bud er accepteret",ok:"7 dage eller færre",watchTxt:"8–9 dage",actTxt:"Over 7 to uger i træk eller 10+",
+       status:(v,prev)=>v<=7?"ok":(v>=10||prev>7)?"act":"watch"},
+  resp:{name:"Bud besvaret inden 24 t",unit:"%",what:"Kundens egne svar på bud og prisforslag",ok:"90 % eller mere",watchTxt:"80–89 %",actTxt:"Under 90 % to uger i træk eller under 80 %",
+       status:(v,prev)=>v>=90?"ok":(v<80||prev<90)?"act":"watch"},
+  sla:{name:"Sager over SLA",unit:"",what:"Betaling, transport og reklamationer efter salget",ok:"0",watchTxt:"1",actTxt:"2 eller flere",
+       status:(v)=>v===0?"ok":v===1?"watch":"act"}
+};
+const ORDER=["vol","rate","days","resp","sla"];
+
+const C=[
+ {id:"nordlys",name:"Nordlys Leasing A/S",kind:"Leasingselskab · remarketing",contact:"Mette",role:"remarketingchef",plan:60,
+  planAbs:[60,60,60,60,60,60],up:[58,62,61,44,38,35],rate:[78,80,77,79,76,78],days:[6,5,6,6,7,6],resp:[95,96,94,97,95,96],sla:[0,1,0,0,1,0]},
+ {id:"sydfyn",name:"Bilhuset Sydfyn",kind:"Forhandlergruppe · indbytning",contact:"Jesper",role:"brugtvognschef",plan:25,
+  planAbs:[25,25,25,25,25,25],up:[24,26,25,27,25,26],rate:[72,70,64,58,55,52],days:[4,4,5,6,7,8],resp:[92,94,93,91,92,93],sla:[0,0,0,0,0,0]},
+ {id:"kyst",name:"Kystens Forsikring",kind:"Forsikring · skadede køretøjer",contact:"Lone",role:"skadeschef",plan:15,
+  planAbs:[15,15,15,15,15,15],up:[15,14,16,15,15,14],rate:[70,72,69,71,70,73],days:[5,6,5,6,5,6],resp:[93,90,84,79,72,68],sla:[0,0,0,0,0,0]},
+ {id:"groen",name:"Grøn Flåde ApS",kind:"Flådeoperatør · defleet",contact:"Anders",role:"flådechef",plan:20,
+  planAbs:[20,20,20,20,20,20],up:[20,19,21,20,22,20],rate:[75,74,77,76,75,77],days:[5,5,6,5,6,6],resp:[96,95,96,94,95,96],sla:[0,0,1,2,3,4]},
+ {id:"vest",name:"Vestjysk Bilcenter",kind:"Forhandler · indbytning med garantipris",contact:"Camilla",role:"indkøbschef",plan:12,
+  planAbs:[12,12,12,12,12,12],up:[12,11,13,12,12,13],rate:[81,79,82,80,83,81],days:[4,4,3,4,4,4],resp:[97,98,96,97,98,97],sla:[0,0,0,0,0,0]}
+];
+C.forEach(c=>{c.vol=c.up.map((u,i)=>Math.round(u/c.planAbs[i]*100));});
+
+// Playbook: same steps for every customer, filled with the customer's own numbers.
+function play(k,c){
+  const L=c.vol.length-1, f=n=>n;
+  const P={
+   vol:{title:`Færre biler end planlagt: ${c.up[L]} mod ${c.plan} i uge 48`,
+     look:["Kommer der færre biler retur lige nu, eller går de en anden vej, fx til egne forhandlere eller en anden auktion?","Står der biler klar hos kunden, som bare ikke er lagt op? Det kan være en flaskehals ved upload eller inspektion.","Er der sket noget hos kunden, fx en ny kontaktperson eller et nyt budget?"],
+     doo:[`Ring til ${c.contact} i denne uge. Et opkald, ikke en mail, for svaret ligger tit mellem linjerne.`,"Hvis det er en flaskehals hos os eller i processen: tilbyd hjælp til upload eller book inspektion.","Aftal en ny volumenplan for december, så begge parter ved, hvad vi måler på."],
+     msg:`Hej ${c.contact}\n\nJeg kan se, at I har lagt ${c.up[L]} biler op i uge 48 mod de ${c.plan}, vi planlægger efter, og det er anden uge i træk under planen. Er det færre biler, der kommer retur lige nu, eller er der noget i processen, der driller?\n\nHar du et kvarter torsdag? Så kigger vi på planen for december sammen.\n\nVenlig hilsen\nOmar`},
+   rate:{title:`Færre biler sælges i første auktion: ${c.rate[L]} % i uge 48`,
+     look:["Hvilke biltyper går til genauktion? Er det et mønster eller enkelte biler?","Ligger reservepriserne over markedet for de biler, der ikke bliver solgt?","Er billeder og tilstandsbeskrivelser gode nok til, at en køber tør byde?"],
+     doo:[`Gennemgå de seneste usolgte biler med ${c.contact} punkt for punkt.`,"Foreslå garantipris eller en lavere reservepris på de biltyper, der hænger.","Brug kaskaden fra lukket til åben auktion, så bilerne møder flere købere, før de sendes rundt igen."],
+     msg:`Hej ${c.contact}\n\nI de sidste fire uger er andelen af jeres biler, der sælges i første auktion, faldet fra ${c.rate[L-3]} % til ${c.rate[L]} %. Det koster jer tid og ekstra runder.\n\nJeg har kigget på de usolgte biler og har et par konkrete forslag til reservepriser og beskrivelser. Kan vi tage 20 minutter i denne uge?\n\nVenlig hilsen\nOmar`},
+   days:{title:`Bilerne står længere: ${c.days[L]} dage til salg`,
+     look:["Hænger det sammen med salgsraten? Mange genauktioner trækker tiden op.","Går der tid, fra et bud kommer, til kunden accepterer?"],
+     doo:["Tag det med i samme samtale som salgsraten, så kunden ikke får to opkald om det samme.","Vis kunden, hvad en dag ekstra betyder i deres egen kalender, fx i ventende biler på pladsen."],
+     msg:`Hej ${c.contact}\n\nEn kort opfølgning: jeres biler står i gennemsnit ${c.days[L]} dage, før et bud bliver accepteret, mod ${c.days[0]} dage for seks uger siden. Jeg tror, det hænger sammen med genauktionerne, og jeg vil gerne gennemgå det med dig.\n\nVenlig hilsen\nOmar`},
+   resp:{title:`Bud står ubesvaret: kun ${c.resp[L]} % besvaret inden 24 timer`,
+     look:["Hvem hos kunden godkender bud i dag? Er personen på ferie, syg eller stoppet?","Kommer notifikationerne frem, og til de rigtige personer?"],
+     doo:[`Aftal med ${c.contact} en fast ansvarlig og en stedfortræder.`,"Sæt notifikationer op til mindst to modtagere hos kunden.","Følg tallet dagligt den næste uge, indtil det er over 90 % igen."],
+     msg:`Hej ${c.contact}\n\nI uge 48 blev ${c.resp[L]} % af buddene på jeres biler besvaret inden for 24 timer. Når et bud står for længe, mister køberne interessen, og prisen falder.\n\nKan vi aftale, hvem der svarer på bud, og hvem der tager over, når vedkommende er væk? Så sætter jeg notifikationerne op, så de går til jer begge.\n\nVenlig hilsen\nOmar`},
+   sla:{title:`${c.sla[L]} sager efter salget er over SLA`,
+     look:["Hvilke sager er det: betaling, transport, dokumenter eller reklamation?","Hvem internt ejer hver sag, og hvad venter den på?"],
+     doo:["Det er vores problem, ikke kundens. Tag det med til de interne teams i dag, med sagsnumre og en dato.","Giv kunden status, før de selv spørger, og sig, hvornår de hører fra mig igen."],
+     msg:`Hej ${c.contact}\n\nJeg vil gerne være på forkant: ${c.sla[L]} af jeres handler har sager efter salget, der tager længere tid end aftalt. Jeg har taget dem op internt i dag og har en status til dig senest fredag.\n\nBeklager ventetiden. Du skal ikke selv jagte det.\n\nVenlig hilsen\nOmar\n\n— Intern note til transport/claims —\n${c.name}: ${c.sla[L]} sager over SLA, stigende siden uge 45. Kan vi få status og en forventet dato på hver inden torsdag?`}
+  };
+  return P[k];
+}
+
+function statusOf(c,k){const a=c[k],L=a.length-1;return KPI[k].status(a[L],a[L-1]);}
+function custStatus(c){const s=ORDER.map(k=>statusOf(c,k));return s.includes("act")?"act":s.includes("watch")?"watch":"ok";}
+const LBL={act:"Handling",watch:"Hold øje",ok:"Kører"};
+const fmt=(k,v)=>k==="days"?`${v} dage`:k==="sla"?`${v}`:`${v} %`;
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+// ---------- portfolio rendering
+let current="nordlys";
+const custBox=document.getElementById("customers");
+C.forEach(c=>{
+  const b=document.createElement("button");
+  b.className="cust";b.type="button";b.dataset.id=c.id;
+  const s=custStatus(c);
+  b.innerHTML=`<b>${esc(c.name)}</b><span>${esc(c.kind)}</span><span class="pill s-${s}">${LBL[s]}</span>`;
+  b.addEventListener("click",()=>{current=c.id;renderDetail();});
+  custBox.appendChild(b);
+});
+
+// Morning priorities: act-items first; post-sale SLA (our own fault) and unanswered bids (lost money now) rank highest.
+const WEIGHT={sla:5,resp:4,vol:3,rate:3,days:1};
+const items=[];
+C.forEach(c=>ORDER.forEach(k=>{const s=statusOf(c,k);if(s!=="ok")items.push({c,k,s,w:(s==="act"?10:0)+WEIGHT[k]});}));
+items.sort((a,b)=>b.w-a.w);
+const ml=document.getElementById("morning");
+items.forEach((it,i)=>{
+  const li=document.createElement("li");
+  const p=play(it.k,it.c);
+  li.innerHTML=`<button type="button"><span class="rank">${i+1}</span><span><b>${esc(it.c.name)}</b>: ${esc(p.title)}</span><span class="pill s-${it.s}" style="margin:0 0 0 auto">${LBL[it.s]}</span></button>`;
+  li.querySelector("button").addEventListener("click",()=>{current=it.c.id;renderDetail(it.k);document.getElementById("detail").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
+  ml.appendChild(li);
+});
+
+function spark(arr,k){
+  const w=120,h=30,min=Math.min(...arr),max=Math.max(...arr),r=(max-min)||1;
+  const pts=arr.map((v,i)=>`${(i/(arr.length-1))*w},${h-3-((v-min)/r)*(h-6)}`).join(" ");
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+function bars(c){
+  const W=640,H=200,pad=34,n=c.up.length,max=Math.max(...c.up,c.plan)*1.15,bw=(W-pad-10)/n*0.55;
+  let g="";
+  c.up.forEach((v,i)=>{
+    const x=pad+(i+0.5)*(W-pad-10)/n-bw/2, y=H-24-(v/max)*(H-40), hh=(v/max)*(H-40);
+    const low=v<c.plan*0.85;
+    g+=`<rect x="${x}" y="${y}" width="${bw}" height="${hh}" rx="4" fill="${low?"var(--watch)":"var(--green-2)"}"></rect>`;
+    g+=`<text x="${x+bw/2}" y="${y-5}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${v}</text>`;
+    g+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--muted)">${WEEKS[i]}</text>`;
+  });
+  const py=H-24-(c.plan/max)*(H-40);
+  g+=`<line x1="${pad}" x2="${W-10}" y1="${py}" y2="${py}" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.5"></line>`;
+  g+=`<text x="${pad-6}" y="${py+4}" text-anchor="end" font-size="12" fill="var(--muted)">${c.plan}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:480px" role="img" aria-label="Biler lagt op pr. uge for ${esc(c.name)} mod plan på ${c.plan}">${g}</svg>`;
+}
+
+function renderDetail(focusKey){
+  document.querySelectorAll(".cust").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===current?"true":"false"));
+  const c=C.find(x=>x.id===current), L=c.up.length-1, s=custStatus(c);
+  let html=`<div class="panel-head"><div><h2>${esc(c.name)}</h2><p>${esc(c.kind)} · kontakt: ${esc(c.contact)}, ${esc(c.role)} · plan: ${c.plan} biler om ugen</p></div><span class="pill s-${s}" style="align-self:flex-start">${LBL[s]}</span></div>`;
+  html+=`<div class="kpis">`+ORDER.map(k=>{
+    const st=statusOf(c,k);
+    return `<div class="kpi"><span class="name">${KPI[k].name}</span><span class="val">${fmt(k,c[k][L])}</span><span class="goal">Mål: ${KPI[k].ok}</span><span class="pill s-${st}" style="margin-top:0">${LBL[st]}</span><span style="color:var(--${st==="ok"?"ok":st})">${spark(c[k],k)}</span></div>`;
+  }).join("")+`</div>`;
+  html+=`<div class="chart"><h3>Biler lagt op pr. uge</h3><div class="box">${bars(c)}</div><div class="legend"><span><i style="background:var(--green-2)"></i>På eller tæt på plan</span><span><i style="background:var(--watch)"></i>Under 85 % af plan</span><span>Stiplet linje: aftalt plan</span></div></div>`;
+  const flags=ORDER.filter(k=>statusOf(c,k)!=="ok").sort((a,b)=>(statusOf(c,b)==="act")-(statusOf(c,a)==="act"));
+  html+=`<div class="actions"><h3>Det gør jeg ved det</h3>`;
+  if(!flags.length){
+    html+=`<div class="calm"><b>Ingen handling i denne uge.</b> Alle fem tal er inden for det aftalte. Næste kontakt er det faste månedlige statusmøde, hvor jeg tager tallene med og spørger, hvad de forventer af volumen i næste kvartal. En kunde, der kører, skal også høres, ellers hører man først fra dem, når de overvejer at gå.</div>`;
+  } else flags.forEach(k=>{
+    const p=play(k,c), st=statusOf(c,k), id=`m-${c.id}-${k}`;
+    html+=`<div class="flag" id="flag-${k}"><div class="flag-top"><b>${esc(p.title)}</b><span class="pill s-${st}" style="margin:0">${LBL[st]}</span></div><div class="flag-body">
+      <div><h4>Det undersøger jeg</h4><ul>${p.look.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div><h4>Det gør jeg</h4><ul>${p.doo.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div class="msg"><label for="${id}"><h4 style="margin:0 0 6px">Udkast til besked, jeg retter til før afsendelse</h4></label><textarea id="${id}">${esc(p.msg)}</textarea>
+      <div class="row"><button class="btn" type="button" data-copy="${id}">Kopiér besked</button><span class="copied" role="status"></span></div></div>
+    </div></div>`;
+  });
+  html+=`</div>`;
+  const d=document.getElementById("detail");d.innerHTML=html;
+  d.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+    const t=document.getElementById(b.dataset.copy), out=b.nextElementSibling;
+    try{await navigator.clipboard.writeText(t.value);out.textContent="Kopieret";}catch(e){t.select();out.textContent="Markeret, tryk Ctrl+C";}
+    setTimeout(()=>out.textContent="",2500);
+  }));
+  if(focusKey){const f=document.getElementById("flag-"+focusKey);if(f)f.querySelector("textarea").focus({preventScroll:true});}
+}
+document.getElementById("rules").innerHTML=ORDER.map(k=>`<tr><td><b>${KPI[k].name}</b></td><td>${KPI[k].what}</td><td>${KPI[k].ok}</td><td>${KPI[k].watchTxt}</td><td>${KPI[k].actTxt}</td></tr>`).join("");
+renderDetail();
+
+// ---------- generator
+const form=document.getElementById("genform"), vol=document.getElementById("vol"), volout=document.getElementById("volout");
+const checked={};
+function val(n){return form.querySelector(`input[name="${n}"]:checked`).value;}
+function genPlan(){
+  const t=val("type"),pr=val("pris"),ins=val("insp"),afd=val("afd"),v=+vol.value;
+  volout.textContent=`${v} biler pr. måned`;
+  const TN={leasing:"leasing- eller flådekunde",forhandler:"forhandler",forsikring:"forsikringskunde"}[t];
+  const first=Math.max(5,Math.round(v*0.2)), m2=Math.round(v*0.6);
+  const kick=[];
+  kick.push(["5 min","Hvad skal samarbejdet lykkes med, set fra jeres side, og hvordan ser I det om 90 dage?"]);
+  kick.push(["10 min",t==="leasing"?"Jeres defleet i dag: hvornår kommer bilerne retur, og hvem beslutter, hvad der sælges hvor?":t==="forhandler"?"Jeres indbytning i dag: hvem vurderer bilen, og hvor hurtigt skal I have en pris?":"Jeres skadesforløb i dag: hvornår er en bil klar til salg, og hvilke dokumenter skal på plads?"]);
+  kick.push(["10 min",pr==="garanti"?"Garantipris: hvem indhenter den, hvor hurtigt skal svaret komme, og hvad sker der, hvis bilen ikke matcher beskrivelsen?":"Reservepris: hvem sætter den, og hvad gør vi med biler, der ikke sælges første gang?"]);
+  kick.push(["10 min",ins==="selv"?"Inspektion med app: hvem tager billederne, og hvad skal en god tilstandsbeskrivelse indeholde?":"Inspektion ved AutoProff eller partner: adresser, åbningstider og hvem der overdrager nøglerne"]);
+  kick.push(["10 min","Volumen og tal: plan pr. uge, og de fem tal vi følger sammen"]);
+  kick.push(["10 min",afd==="flere"?"Roller: én superbruger pr. afdeling, hvem godkender bud, og hvem er stedfortræder":"Roller: hvem lægger op, hvem godkender bud, og hvem er stedfortræder"]);
+  kick.push(["5 min","Datoer: opsætning, første auktion og første statusmøde i kalenderen, før vi går"]);
+
+  const phases=[
+   {when:"Uge 0",h:"Kickoff",li:["Kickoff med dagsordenen til højre","Aftal SLA’er, kontaktpersoner og de fem tal","Send et kort referat samme dag med datoer og ansvarlige"]},
+   {when:"Uge 1–2",h:"Opsætning",li:[
+     afd==="flere"?"Brugere og roller i hver afdeling, med én superbruger pr. afdeling":"Brugere og roller oprettet",
+     t==="leasing"?"Bulk-upload med stelnummer og automatisk databerigelse, og opsætning i FleetProff":t==="forhandler"?"Opsætning af indbytningsflowet, så sælgerne kan lægge en bil ind direkte fra salgsmødet":"Opsætning af skadesdokumentation og papirgang for skadede køretøjer",
+     pr==="garanti"?"Gennemgang af garantipris: hvordan der spørges, og hvordan svaret bruges over for slutkunden":"Prisstrategi: hvordan reserveprisen sættes, og hvornår kaskaden til åben auktion bruges",
+     ins==="selv"?"Oplæring i app og billeder: én prøvebil, gennemgået sammen":"Booking af inspektion og transport afprøvet på én bil",
+     "Betaling, fakturering og dokumenter gennemgået"]},
+   {when:"Uge 3–4",h:"Første auktioner",li:[`Første batch på ca. ${first} biler, så fejl findes, mens de er få`,"Bud besvaret inden for 24 timer, og jeg følger med dagligt i den første uge","Første afregning og transport gennemgået sammen med kunden","Ret det, der ikke virkede, før volumen skrues op"]},
+   {when:"Måned 2–3",h:"Drift",li:[`Op mod ${m2} biler i måned 2 og den fulde plan på ${v} i måned 3`,"Ugentlig status på de fem tal, kort og på mail","Volumenplan for næste måned aftales hver måned","Statusmøde med ledelsen efter 90 dage: hvad virker, og hvad skal ændres"]}
+  ];
+  const checks=[
+   "Kontrakt og SLA’er gennemgået med kunden",
+   afd==="flere"?"Superbruger udpeget i hver afdeling":"Kontaktperson og stedfortræder udpeget",
+   "Alle brugere kan logge ind",
+   t==="leasing"?"Første biler uploadet med korrekte stelnumre og data":t==="forhandler"?"Sælgerne har prøvet at lægge en indbytningsbil ind":"Skadesdokumentation og ejerforhold på plads for de første biler",
+   pr==="garanti"?"Kunden ved, hvordan man beder om en garantipris":"Reservepriser sat og gennemgået sammen",
+   ins==="selv"?"Billeder og tilstandsbeskrivelse på prøvebilen er godkendt":"Inspektion og afhentning booket",
+   "Notifikationer om bud går til mindst to personer",
+   "Betaling og fakturering testet",
+   "Dato for første statusmøde står i kalenderen"
+  ];
+  const key=[t,pr,ins,afd].join("-");
+  if(!checked[key])checked[key]=new Set();
+  const set=checked[key];
+
+  let h=`<h2>Plan for en ny ${TN}</h2><p>${v} biler om måneden${afd==="flere"?", flere afdelinger":""}. Ændr valgene til venstre, så tilpasser planen sig.</p>`;
+  h+=`<div class="ramp"><div><b>${first}</b><span>biler i første batch, uge 3–4</span></div><div><b>${m2}</b><span>biler i måned 2</span></div><div><b>${v}</b><span>biler i måned 3, fuld plan</span></div></div>`;
+  h+=`<div class="phases">`+phases.map(p=>`<div class="phase"><div class="when">${p.when}</div><div><h3>${p.h}</h3><ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`).join("")+`</div>`;
+  h+=`<div class="two"><div class="card2"><h3>Kickoff-dagsorden, 60 minutter</h3><ol class="agenda">${kick.map(([a,b])=>`<li><span>${a}</span>${esc(b)}</li>`).join("")}</ol><div class="row"><button class="btn ghost" type="button" id="copyagenda">Kopiér dagsorden</button><span class="copied" role="status"></span></div></div>`;
+  h+=`<div class="card2 check"><h3>Klar til første auktion?</h3><div class="progress" aria-hidden="true"><i id="prog"></i></div><p id="progtxt" style="margin:0 0 6px;font-size:13px;color:var(--muted)"></p>${checks.map((x,i)=>`<label><input type="checkbox" data-i="${i}" ${set.has(i)?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div></div>`;
+  h+=`<p style="margin:18px 0 0;font-size:13.5px;color:var(--muted)">Indfasningen er mit forslag: ca. 20 % af månedsvolumen i første batch og 60 % i måned 2. Tallene rettes til efter, hvad kunden og jeres erfaring siger.</p>`;
+  const out=document.getElementById("plan");out.innerHTML=h;
+  const upd=()=>{const n=set.size;document.getElementById("prog").style.width=(n/checks.length*100)+"%";document.getElementById("progtxt").textContent=n===checks.length?"Alt er klar. Første batch kan gå på auktion.":`${n} af ${checks.length} punkter er på plads`;};
+  out.querySelectorAll(".check input").forEach(cb=>cb.addEventListener("change",()=>{cb.checked?set.add(+cb.dataset.i):set.delete(+cb.dataset.i);upd();}));
+  upd();
+  document.getElementById("copyagenda").addEventListener("click",async e=>{
+    const txt="Kickoff, 60 min\n"+kick.map(([a,b])=>`${a}: ${b}`).join("\n");const s=e.target.nextElementSibling;
+    try{await navigator.clipboard.writeText(txt);s.textContent="Kopieret";}catch(err){s.textContent="Kunne ikke kopiere";}
+    setTimeout(()=>s.textContent="",2500);
+  });
+}
+form.addEventListener("change",genPlan);vol.addEventListener("input",genPlan);
+genPlan();
+
+// ---------- tabs via hash
+const INTRO={
+ portefoelje:"Fem fiktive kunder og de fem tal, jeg ville følge for hver af dem hver uge. Farverne viser, hvor der skal handles. Klik på en kunde for at se, hvad jeg undersøger, hvad jeg gør, og den besked, kunden får.",
+ "ny-kunde":"Vælg kundetype, prisstrategi og volumen, og se den plan, jeg ville bruge fra kontrakt til første solgte bil, med kickoff-dagsorden og tjekliste."
+};
+function route(){
+  const h=(location.hash||"#portefoelje").slice(1);
+  const v=h==="ny-kunde"?"ny-kunde":"portefoelje";
+  document.getElementById("view-portefoelje").hidden=v!=="portefoelje";
+  document.getElementById("view-ny-kunde").hidden=v!=="ny-kunde";
+  document.getElementById("tab-portefoelje").toggleAttribute("aria-current",v==="portefoelje");
+  document.getElementById("tab-ny-kunde").toggleAttribute("aria-current",v==="ny-kunde");
+  if(v==="portefoelje")document.getElementById("tab-portefoelje").setAttribute("aria-current","page");
+  else document.getElementById("tab-ny-kunde").setAttribute("aria-current","page");
+  document.getElementById("intro-text").textContent=INTRO[v];
+}
+addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
